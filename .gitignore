@@ -1,0 +1,20 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+
+# 敏感資訊 (禁止上傳真實帳密與 Wi-Fi 密碼)
+esp32/wifi_config.py
+
+# 執行產生的資料檔
+data/*.csv
+data/*.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

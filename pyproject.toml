@@ -1,0 +1,12 @@
+[project]
+name = "d1546805-dht-monitor"
+version = "0.1.0"
+description = "115-1 基礎程式設計(一) 期末專題：宿舍溫濕度與過熱警報監測系統"
+requires-python = ">=3.10"
+dependencies = [
+    "paho-mqtt>=2.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
