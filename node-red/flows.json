@@ -1,0 +1,177 @@
+[
+    {
+        "id": "tab_d1546805_dht",
+        "type": "tab",
+        "label": "D1546805 溫濕度監測",
+        "disabled": false,
+        "info": "DHT11 + 蜂鳴器警報（broker.hivemq.com:1883）"
+    },
+    {
+        "id": "mqtt_in_dht_hm",
+        "type": "mqtt in",
+        "z": "tab_d1546805_dht",
+        "name": "收溫濕度",
+        "topic": "course/115-1/D1546805/dht",
+        "qos": "0",
+        "datatype": "json",
+        "broker": "broker_hivemq_1883",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 180,
+        "wires": [
+            [
+                "fn_split_dht",
+                "debug_dht_hm"
+            ]
+        ]
+    },
+    {
+        "id": "debug_dht_hm",
+        "type": "debug",
+        "z": "tab_d1546805_dht",
+        "name": "查看收到的資料",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 340,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "fn_split_dht",
+        "type": "function",
+        "z": "tab_d1546805_dht",
+        "name": "拆出溫度/濕度/警報",
+        "func": "var d = msg.payload || {};\nvar t = Number(d.temp ?? 0);\nvar h = Number(d.hum ?? 0);\nvar isAlarm = (Number(d.alarm) === 1) || (t > 30);\nreturn [\n  { payload: t },\n  { payload: h },\n  { payload: isAlarm ? '⚠️ 警報（溫度過高／蜂鳴器響）' : '✅ 正常' }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "x": 390,
+        "y": 180,
+        "wires": [
+            [
+                "ui_temp_hm"
+            ],
+            [
+                "ui_hum_hm"
+            ],
+            [
+                "ui_alarm_hm"
+            ]
+        ]
+    },
+    {
+        "id": "ui_temp_hm",
+        "type": "ui_gauge",
+        "z": "tab_d1546805_dht",
+        "name": "溫度",
+        "group": "ui_grp_d1546805",
+        "order": 1,
+        "width": 3,
+        "height": 3,
+        "gtype": "gage",
+        "title": "溫度",
+        "label": "°C",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 50,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": 28,
+        "seg2": 30,
+        "x": 590,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "ui_hum_hm",
+        "type": "ui_gauge",
+        "z": "tab_d1546805_dht",
+        "name": "濕度",
+        "group": "ui_grp_d1546805",
+        "order": 2,
+        "width": 3,
+        "height": 3,
+        "gtype": "gage",
+        "title": "濕度",
+        "label": "%",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 100,
+        "colors": [
+            "#3b82f6",
+            "#00b500",
+            "#e6e600"
+        ],
+        "seg1": 40,
+        "seg2": 75,
+        "x": 610,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "ui_alarm_hm",
+        "type": "ui_text",
+        "z": "tab_d1546805_dht",
+        "group": "ui_grp_d1546805",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "name": "警報狀態",
+        "label": "狀態",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "x": 540,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "broker_hivemq_1883",
+        "type": "mqtt-broker",
+        "name": "HiveMQ-1883",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true
+    },
+    {
+        "id": "ui_grp_d1546805",
+        "type": "ui_group",
+        "name": "即時溫濕度與警報",
+        "tab": "ui_tab_d1546805",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "ui_tab_d1546805",
+        "type": "ui_tab",
+        "name": "溫濕度警報儀表板",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "938b22310ccec948",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
